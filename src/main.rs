@@ -1,4 +1,3 @@
-use std::ops::{Add, Mul};
 use std::sync::{Arc, Mutex};
 use std::thread;
 
@@ -34,8 +33,6 @@ const KEYFRAMES: [Keyframe; 3] = [
         index: 300,
     },
 ];
-
-const MAX_ITER: usize = 255;
 
 fn main() -> Result<(), String> {
     let mut preview = false;
@@ -108,74 +105,4 @@ pub fn frames_rayon(width: u16, height: u16, keyframes: &[Keyframe]) -> Vec<Fram
             Frame::from_pixels(width, height, pixels)
         })
         .collect()
-}
-
-pub fn calc_pixel((x, y): (f32, f32)) -> Pixel {
-    let c = Complex::new(x, y);
-    let mut z = Complex::new(0.0, 0.0);
-    let mut iters = 0;
-
-    while z.norm() < 8192.0 && iters < MAX_ITER {
-        z = z * z + c;
-        iters += 1;
-    }
-
-    let mut intensity: f32 = 0.0;
-    if iters < MAX_ITER {
-        let log_zn = z.norm().log2() / 2.0;
-        let nu = log_zn.log2();
-        intensity = ((iters as f32) + 1.0 - nu) / (MAX_ITER as f32);
-    }
-    let r = intensity.powf(2.0);
-    let g = intensity;
-    let b = intensity.sqrt();
-    Pixel::from_rgb(r, g, b)
-}
-
-pub fn draw_frame(width: u32, height: u32, keyframe: Keyframe) -> Vec<Pixel> {
-    let mut vec = Vec::new();
-    for y in 0..height {
-        for x in 0..width {
-            let (new_x, new_y) = keyframe.get_coordinate(x, y, width, height);
-            let pix = calc_pixel((new_x, new_y));
-            vec.push(pix);
-        }
-    }
-    vec
-}
-
-#[derive(Clone, Copy, Debug)]
-struct Complex {
-    x: f32,
-    y: f32,
-}
-
-impl Complex {
-    pub fn new(x: f32, y: f32) -> Self {
-        Complex { x, y }
-    }
-
-    pub fn norm(&self) -> f32 {
-        self.x.powi(2) + self.y.powi(2)
-    }
-}
-
-impl Add for Complex {
-    type Output = Self;
-
-    fn add(self, rhs: Self) -> Self {
-        let new_x = self.x + rhs.x;
-        let new_y = self.y + rhs.y;
-        Complex::new(new_x, new_y)
-    }
-}
-
-impl Mul for Complex {
-    type Output = Self;
-
-    fn mul(self, rhs: Self) -> Self {
-        let new_x = (self.x * rhs.x) - (self.y * rhs.y);
-        let new_y = (self.x * rhs.y) + (self.y * rhs.x);
-        Complex::new(new_x, new_y)
-    }
 }
