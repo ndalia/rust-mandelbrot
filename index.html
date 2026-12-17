@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandelbrot Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script src="explore.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Mandelbrot Explorer</h1>
+  <p>Click the fractal to zoom in on a point, or use the controls to explore.</p>
+  <fieldset id="controls" disabled>
+    <legend>View</legend>
+    <button id="zoom-in">Zoom in</button>
+    <button id="zoom-out">Zoom out</button>
+    <button id="reset">Reset view</button>
+  </fieldset>
+  <p id="status" role="status">Loading the Rust renderer…</p>
+  <canvas id="fractal" width="500" height="500" tabindex="0" aria-label="Mandelbrot fractal. Use arrow keys to pan and plus or minus to zoom."></canvas>
+  <p><a href="https://github.com/ndalia/rust-mandelbrot">Source and original animation</a></p>
+</main>
+</body>
+</html>

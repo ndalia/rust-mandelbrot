@@ -1,0 +1,8 @@
+:root { color-scheme: dark; }
+body { margin: 0; background: #111a24; color: #eaf6f4; font: 1rem/1.5 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 36rem); margin: 2rem auto; }
+h1 { line-height: 1.1; }
+button { font: inherit; padding: .45rem .75rem; border-radius: .4rem; cursor: pointer; }
+fieldset { border: 1px solid #577686; border-radius: .5rem; }
+canvas { display: block; width: min(100%, 500px); height: auto; background: #000; cursor: zoom-in; }
+a { color: #a3e4dc; }
